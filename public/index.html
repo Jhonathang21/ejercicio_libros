@@ -3,24 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Biblioteca</title>
-  <link rel="stylesheet" href="style.css" />
+  <title>Login Biblioteca</title>
+  <link rel="stylesheet" href="stylesesion.css" />
 </head>
 <body>
-  <h1>📚 Lista de Libros</h1>
+  <div class="login-container">
+    <h2>🔐 Iniciar Sesión</h2>
+    <form id="form-login">
+      <input type="email" id="email" placeholder="Correo electrónico" required />
+      <input type="password" id="password" placeholder="Contraseña" required />
+      <button type="submit">Ingresar</button>
+    </form>
 
-  <section id="libros-container"></section>
+    <p id="mensaje"></p>
+  </div>
 
-  <h2>➕ Agregar Libro</h2>
-  <form id="form-libro">
-    <input type="text" id="titulo" placeholder="Título" required />
-    <input type="text" id="autor" placeholder="Autor" required />
-    <input type="text" id="genero" placeholder="Género" required />
-    <input type="number" id="aniodepublicacion" placeholder="Año de publicación" required />
-    <input type="text" id="idioma" placeholder="Idioma" required />
-    <button type="submit">Agregar</button>
-  </form>
-
-  <script src="script.js"></script>
+  <script src="auth.js"></script>
 </body>
 </html>

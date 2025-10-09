@@ -1,57 +1,125 @@
-const API_URL = 'http://localhost:8000/libros'; // Asume que tu ruta base es la raíz del servidor
+const API_URL = 'http://localhost:8000/libros';
+const vista = document.getElementById('vista');
 
-document.addEventListener('DOMContentLoaded', () => {
-  const form = document.getElementById('form-libro');
-  const container = document.getElementById('libros-container');
+// Botones del menú
+document.getElementById('btn-ver').addEventListener('click', mostrarLibros);
+document.getElementById('btn-crear').addEventListener('click', mostrarFormularioCrear);
+document.getElementById('btn-actualizar').addEventListener('click', mostrarFormularioActualizar);
+document.getElementById('btn-eliminar').addEventListener('click', mostrarFormularioEliminar);
 
-  const cargarLibros = async () => {
-    try {
-      const res = await fetch(API_URL);
-      if (res.status === 204) {
-        container.innerHTML = '<p>No hay libros en la base de datos.</p>';
-        return;
-      }
-      const libros = await res.json();
-      container.innerHTML = libros.map(libro => `
-        <div class="libro">
-          <strong>${libro.titulo}</strong> - ${libro.autor} (${libro.aniodepublicacion})<br>
-          Género: ${libro.genero}, Idioma: ${libro.idioma}
-        </div>
-      `).join('');
-    } catch (error) {
-      container.innerHTML = `<p>Error al cargar libros: ${error.message}</p>`;
+// ========== OBTENER LIBROS ==========
+async function mostrarLibros() {
+  vista.innerHTML = "<h2>📚 Lista de Libros</h2>";
+  try {
+    const res = await fetch(API_URL);
+    if (res.status === 204) {
+      vista.innerHTML += "<p>No hay libros en la base de datos.</p>";
+      return;
     }
-  };
+    const libros = await res.json();
+    vista.innerHTML += libros.map(libro => `
+      <div class="libro">
+        <strong>${libro.titulo}</strong> - ${libro.autor} (${libro.aniodepublicacion})<br>
+        Género: ${libro.genero}, Idioma: ${libro.idioma} <br>
+        <small>ID: ${libro._id}</small>
+      </div>
+    `).join('');
+  } catch (err) {
+    vista.innerHTML += `<p>Error: ${err.message}</p>`;
+  }
+}
 
-  form.addEventListener('submit', async (e) => {
+// ========== CREAR LIBRO ==========
+function mostrarFormularioCrear() {
+  vista.innerHTML = `
+    <h2>➕ Crear Libro</h2>
+    <form id="form-crear">
+      <input type="text" name="titulo" placeholder="Título" required />
+      <input type="text" name="autor" placeholder="Autor" required />
+      <input type="text" name="genero" placeholder="Género" required />
+      <input type="number" name="aniodepublicacion" placeholder="Año de publicación" required />
+      <input type="text" name="idioma" placeholder="Idioma" required />
+      <button type="submit">Guardar</button>
+    </form>
+  `;
+
+  document.getElementById('form-crear').addEventListener('submit', async (e) => {
     e.preventDefault();
-    const nuevoLibro = {
-      titulo: form.titulo.value.trim(),
-      autor: form.autor.value.trim(),
-      genero: form.genero.value.trim(),
-      aniodepublicacion: parseInt(form.aniodepublicacion.value),
-      idioma: form.idioma.value.trim()
-    };
-
+    const data = Object.fromEntries(new FormData(e.target));
+    data.aniodepublicacion = parseInt(data.aniodepublicacion);
     try {
       const res = await fetch(API_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(nuevoLibro)
+        body: JSON.stringify(data)
       });
-
-      if (!res.ok) {
-        const error = await res.json();
-        alert('Error: ' + error.message);
-        return;
-      }
-
-      form.reset();
-      await cargarLibros(); // recargar lista
-    } catch (error) {
-      alert('Error al guardar libro: ' + error.message);
+      if (!res.ok) throw new Error('Error al crear libro');
+      alert('Libro creado correctamente');
+      mostrarLibros();
+    } catch (err) {
+      alert(err.message);
     }
   });
+}
 
-  cargarLibros(); // Cargar al inicio
-});
+// ========== ACTUALIZAR LIBRO ==========
+function mostrarFormularioActualizar() {
+  vista.innerHTML = `
+    <h2>✏️ Actualizar Libro</h2>
+    <form id="form-actualizar">
+      <input type="text" name="id" placeholder="ID del libro a actualizar" required />
+      <input type="text" name="titulo" placeholder="Nuevo título" />
+      <input type="text" name="autor" placeholder="Nuevo autor" />
+      <input type="text" name="genero" placeholder="Nuevo género" />
+      <input type="number" name="aniodepublicacion" placeholder="Nuevo año" />
+      <input type="text" name="idioma" placeholder="Nuevo idioma" />
+      <button type="submit">Actualizar</button>
+    </form>
+  `;
+
+  document.getElementById('form-actualizar').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const data = Object.fromEntries(new FormData(e.target));
+    const { id, ...campos } = data;
+    try {
+      const res = await fetch(`${API_URL}/${id}`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(campos)
+      });
+      if (!res.ok) throw new Error('Error al actualizar libro');
+      alert('Libro actualizado correctamente');
+      mostrarLibros();
+    } catch (err) {
+      alert(err.message);
+    }
+  });
+}
+
+// ========== ELIMINAR LIBRO ==========
+function mostrarFormularioEliminar() {
+  vista.innerHTML = `
+    <h2>🗑️ Eliminar Libro</h2>
+    <form id="form-eliminar">
+      <input type="text" name="id" placeholder="ID del libro a eliminar" required />
+      <button type="submit" style="background-color: red;">Eliminar</button>
+    </form>
+  `;
+
+  document.getElementById('form-eliminar').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const id = e.target.id.value;
+    if (!confirm('¿Seguro que deseas eliminar este libro?')) return;
+    try {
+      const res = await fetch(`${API_URL}/${id}`, { method: 'DELETE' });
+      if (!res.ok) throw new Error('Error al eliminar libro');
+      alert('Libro eliminado correctamente');
+      mostrarLibros();
+    } catch (err) {
+      alert(err.message);
+    }
+  });
+}
+
+// Mostrar libros por defecto al cargar
+mostrarLibros();

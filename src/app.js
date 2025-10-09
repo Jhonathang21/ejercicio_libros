@@ -1,24 +1,28 @@
 import express from 'express';
 import { config } from 'dotenv';
-import librorouter from './routes/routes.js'
+import routes from './routes/routes.js'
 import bodyParser from 'body-parser';
 import {conectardb} from './config/db.js'
 import { iniciarServidor } from './config/server.js';
+import authRoutes from "./routes/authroute.js";
 
 
 config()
 
 const app = express()
+//manejo de expresiones json
 
 app.use(bodyParser.json());
-
 app.use(express.json());
-app.use('/libros', librorouter)
 
+//manejo de rutas
+app.use('/libros', routes)
+app.use("/auth", authRoutes);
+
+//conexion a la base de datos
 conectardb();
 
-
-
+//iniciar servidor
 iniciarServidor({
     app,
    publicPath: process.env.PUBLIC_PATH,

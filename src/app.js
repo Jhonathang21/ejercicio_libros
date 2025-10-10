@@ -32,7 +32,7 @@ iniciarServidor({
 
 })
 
-export default app;
+
 
 
 

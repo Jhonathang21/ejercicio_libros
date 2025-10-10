@@ -6,23 +6,21 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 
 export const iniciarServidor = (opcion) => {
-  const { app, port = 3000, publicPath = 'src/public' } = opcion;
+    const {app, port, publicPath='public'} = opcion
+  
+    console.log(publicPath)
 
-  // ✅ Servir archivos estáticos
-  const publicDir = path.resolve(publicPath);
-  app.use(express.static(publicDir));
+    app.use(express.static(publicPath));
 
-  // ✅ Ruta principal
-  app.get("/", (req, res) => {
-    res.sendFile(path.join(publicDir, "index.html"));
-  });
+    app.get("/", (req, res) =>{
+        const indexpath = path.join(__dirname + `../../../${publicPath}/index.html`)
+        res.sendFile(indexpath)
+        // res.sendFile(path.join(publicPath, '../../public/index.html'))
+        console.log(indexpath)
+    })
 
-  // ✅ Si NO está en Vercel, inicia el servidor localmente
-  if (process.env.VERCEL !== "1") {
-    app.listen(port, () => {
-      console.log(`Servidor web corriendo en el puerto ${port}`);
-    });
-  } else {
-    console.log("🚀 Ejecutando en entorno Vercel (sin app.listen)");
-  }
-};
+    app.listen(port, ()=> {
+        console.log(`Servidor web servidor por el puerto ${port}`)
+    })
+}
+

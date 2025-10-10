@@ -22,6 +22,8 @@ app.use(cors());
 app.use(bodyParser.json());
 app.use(express.json());
 
+app.use(express.static(path.join(__dirname, "../public")))
+
 //manejo de rutas
 app.use('/libros', routes)
 app.use("/auth", authRoutes);
@@ -37,12 +39,12 @@ conectardb();
 
 // })
 
-app.use(express.static(publicPath));
 
     app.get("/", (req, res) =>{
-        const indexpath = path.join(__dirname + `../../../${publicPath}/index.html`)
-        res.sendFile(indexpath)
+        // const indexpath = path.join(__dirname + `../../../${publicPath}/index.html`)
+        // res.sendFile(indexpath)
         // res.sendFile(path.join(publicPath, '../../public/index.html'))
+        res.sendFile(path.join(__dirname, "../public/index.html"))
         // console.log(indexpath)
     })
 

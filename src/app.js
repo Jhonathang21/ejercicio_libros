@@ -48,7 +48,7 @@ app.use(express.static(publicPath));
 
 
 
-
+export default app
 
 
 

@@ -16,7 +16,7 @@ export const iniciarServidor = (opcion) => {
         // const indexpath = path.join(__dirname + `../../../${publicPath}/index.html`)
         // res.sendFile(indexpath)
         res.sendFile(path.join(publicPath, '../../public/index.html'))
-        console.log(indexpath)
+        // console.log(indexpath)
     })
 
     app.listen(port, ()=> {

@@ -13,9 +13,9 @@ export const iniciarServidor = (opcion) => {
     app.use(express.static(publicPath));
 
     app.get("/", (req, res) =>{
-        // const indexpath = path.join(__dirname + `../../../${publicPath}/index.html`)
-        // res.sendFile(indexpath)
-        res.sendFile(path.join(publicPath, '../../public/index.html'))
+        const indexpath = path.join(__dirname + `../../../${publicPath}/index.html`)
+        res.sendFile(indexpath)
+        // res.sendFile(path.join(publicPath, '../../public/index.html'))
         // console.log(indexpath)
     })
 

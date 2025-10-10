@@ -3,9 +3,14 @@ import { config } from 'dotenv';
 import routes from './routes/routes.js'
 import bodyParser from 'body-parser';
 import {conectardb} from './config/db.js'
-import { iniciarServidor } from './config/server.js';
+// import { iniciarServidor } from './config/server.js';
 import authRoutes from "./routes/authroute.js";
 import cors from 'cors';
+import path, { dirname } from 'path';
+import { fileURLToPath } from 'url';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = dirname(__filename);
 
 
 
@@ -25,12 +30,21 @@ app.use("/auth", authRoutes);
 conectardb();
 
 //iniciar servidor
-iniciarServidor({
-    app,
-   publicPath: process.env.PUBLIC_PATH,
-   port: process.env.PORT 
+// iniciarServidor({
+//     app,
+//    publicPath: process.env.PUBLIC_PATH,
+//    port: process.env.PORT 
 
-})
+// })
+
+app.use(express.static(publicPath));
+
+    app.get("/", (req, res) =>{
+        const indexpath = path.join(__dirname + `../../../${publicPath}/index.html`)
+        res.sendFile(indexpath)
+        // res.sendFile(path.join(publicPath, '../../public/index.html'))
+        // console.log(indexpath)
+    })
 
 
 

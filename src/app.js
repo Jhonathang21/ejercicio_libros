@@ -37,6 +37,7 @@ conectardb();
 // })
 
 port = process.env.PORT || 8000
+publicPath = process.env.PUBLIC_PATH || 'public'
 
 console.log(publicPath)
 

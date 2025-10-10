@@ -1,3 +1,13 @@
+// 🚫 Bloquear acceso si no hay token
+document.addEventListener("DOMContentLoaded", () => {
+  const token = localStorage.getItem("token");
+  if (!token) {
+    alert("Debes iniciar sesión primero");
+    window.location.href = "index.html";
+  }
+});
+
+
 const API_URL = 'http://localhost:8000/libros';
 const vista = document.getElementById('vista');
 
@@ -120,6 +130,16 @@ function mostrarFormularioEliminar() {
     }
   });
 }
+
+const btnLogout = document.getElementById("btn-logout");
+
+btnLogout.addEventListener("click", () => {
+  const confirmar = confirm("¿Deseas cerrar sesión?");
+  if (confirmar) {
+    localStorage.removeItem("token"); // eliminar token
+    window.location.href = "index.html"; // redirigir al login
+  }
+});
 
 // Mostrar libros por defecto al cargar
 mostrarLibros();

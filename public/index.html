@@ -3,19 +3,37 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Login Biblioteca</title>
+  <title>Biblioteca Virtual - Inicio de Sesión</title>
   <link rel="stylesheet" href="stylesesion.css" />
 </head>
 <body>
-  <div class="login-container">
-    <h2>🔐 Iniciar Sesión</h2>
-    <form id="form-login">
-      <input type="email" id="email" placeholder="Correo electrónico" required />
-      <input type="password" id="password" placeholder="Contraseña" required />
-      <button type="submit">Ingresar</button>
-    </form>
+  <div class="background-overlay"></div>
+  <div class="login-wrapper">
+    <div class="login-card">
+      <div class="header">
+        <img src="https://cdn-icons-png.flaticon.com/512/2990/2990502.png" alt="Logo Biblioteca" class="logo" />
+        <h1>Biblioteca Virtual</h1>
+        <p>Bienvenido a tu espacio de lectura</p>
+      </div>
 
-    <p id="mensaje"></p>
+      <!-- TÍTULO CAMBIANTE -->
+      <h2 id="titulo-form">🔐 Iniciar Sesión</h2>
+
+      <form id="form-login">
+        <input type="text" id="nombre" placeholder="Nombre completo" class="oculto" />
+        <input type="email" id="email" placeholder="Correo electrónico" required />
+        <input type="password" id="password" placeholder="Contraseña" required />
+
+        <button type="submit" id="btn-submit" class="btn btn-primary">Ingresar</button>
+      </form>
+
+      <p id="mensaje"></p>
+
+      <div class="footer">
+        <p>¿No tienes cuenta?</p>
+        <button id="btn-toggle" class="btn btn-secondary">Crear cuenta nueva</button>
+      </div>
+    </div>
   </div>
 
   <script src="auth.js"></script>

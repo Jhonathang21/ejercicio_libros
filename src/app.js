@@ -11,7 +11,7 @@ config()
 
 const app = express()
 //manejo de expresiones json
-
+app.use(cors());
 app.use(bodyParser.json());
 app.use(express.json());
 
@@ -33,19 +33,7 @@ conectardb();
 import path, { dirname } from 'path';
 import { fileURLToPath } from 'url';
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = dirname(__filename);
 
-// console.log(publicPath)
-
-//     app.use(express.static(publicPath));
-
-//     app.get("/", (req, res) =>{
-//         const indexpath = path.join(__dirname + `../../../${publicPath}/index.html`)
-//         res.sendFile(indexpath)
-//         // res.sendFile(path.join(publicPath, '../../public/index.html'))
-//         console.log(indexpath)
-//     })
 
 console.log(publicPath)
 
@@ -58,9 +46,17 @@ console.log(publicPath)
         console.log(indexpath)
     })
 
-    app.listen(port, ()=> {
-        console.log(`Servidor web servidor por el puerto ${port}`)
-    })
+// console.log(publicPath)
+
+//     app.use(express.static(publicPath));
+
+//     app.get("/", (req, res) =>{
+//         const indexpath = path.join(__dirname + `../../../${publicPath}/index.html`)
+//         res.sendFile(indexpath)
+//         // res.sendFile(path.join(publicPath, '../../public/index.html'))
+//         console.log(indexpath)
+//     })
+
 
     app.listen(port, ()=> {
         console.log(`Servidor web servidor por el puerto ${port}`)

@@ -5,6 +5,12 @@ import bodyParser from 'body-parser';
 import {conectardb} from './config/db.js'
 // import { iniciarServidor } from './config/server.js';
 import authRoutes from "./routes/authroute.js";
+import path, { dirname } from 'path';
+import { fileURLToPath } from 'url';
+import cors from 'cors';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = dirname(__filename);
 
 
 config()
@@ -30,10 +36,7 @@ conectardb();
 
 // })
 
-import path, { dirname } from 'path';
-import { fileURLToPath } from 'url';
-
-
+port = process.env.PORT || 8000
 
 console.log(publicPath)
 

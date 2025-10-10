@@ -9,6 +9,14 @@
   ],
   "routes": [
     {
+      "src": "/libros/(.*)",
+      "dest": "src/app.js"
+    },
+    {
+      "src": "/auth/(.*)",
+      "dest": "src/app.js"
+    },
+    {
       "src": "/(.*\\.(css|js|html|png|jpg|jpeg|gif|svg|ico))",
       "dest": "/public/$1"
     },

@@ -8,7 +8,7 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 
-const API_URL = 'http://localhost:8000/libros';
+const API_URL = 'https://ejercicio-libros.vercel.app/libros';
 const vista = document.getElementById('vista');
 
 // Botones del menú

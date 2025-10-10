@@ -1,6 +1,6 @@
 // URLs del backend
-const LOGIN_URL = "http://localhost:8000/auth/login";
-const REGISTER_URL = "http://localhost:8000/auth/register";
+const LOGIN_URL = "https://ejercicio-libros.vercel.app/auth/login";
+const REGISTER_URL = "https://ejercicio-libros.vercel.app/auth/register";
 
 const form = document.getElementById("form-login");
 const mensaje = document.getElementById("mensaje");

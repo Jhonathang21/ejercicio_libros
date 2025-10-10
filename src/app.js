@@ -41,10 +41,10 @@ conectardb();
 
 
     app.get("/", (req, res) =>{
-        // const indexpath = path.join(__dirname + `../../../${publicPath}/index.html`)
-        // res.sendFile(indexpath)
+        const indexpath = path.join(__dirname + `../../../${publicPath}/index.html`)
+        res.sendFile(indexpath)
         // res.sendFile(path.join(publicPath, '../../public/index.html'))
-        res.sendFile(path.join(__dirname, "../public/index.html"))
+        // res.sendFile(path.join(__dirname, "../public/index.html"))
         // console.log(indexpath)
     })
 
